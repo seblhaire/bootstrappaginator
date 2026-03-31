@@ -16,7 +16,7 @@ return [
     'items_before_after_current' => 2,
     'params' => [],
     'getparams' => [],
-    'srcurrent' => ' <span class="sr-only">(current)</span>',
+    'srcurrent' => ' <span class="visually-hidden">(current)</span>',
     'previousbuttoncontent' => '<span aria-hidden=\"true\">&laquo;</span>',
     'nextbuttoncontent' => '<span aria-hidden=\"true\">&raquo;</span>',
 ];
