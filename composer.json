@@ -13,7 +13,7 @@
     "license": "MIT",
     "require": {
         "php": ">=8.4",
-        "illuminate/http": "^11.0|^12.0|^13.0"
+        "illuminate/http": "^13.0"
     },
     "autoload": {
         "psr-4": {
@@ -23,10 +23,10 @@
     "extra": {
       "laravel": {
           "providers": [
-              "Seblhaire\\BootstrapPaginator\\BootstrapPaginatorServiceProvider"
+              "Seblhaire\\BootstrapPaginator\\Providers\\BootstrapPaginatorServiceProvider"
           ],
           "aliases": {
-              "BootstrapPaginator": "Seblhaire\\BootstrapPaginator\\BootstrapPaginator"
+              "BootstrapPaginator": "Seblhaire\\BootstrapPaginator\\Facades\\BootstrapPaginator"
           }
       }
    }
