@@ -7,7 +7,7 @@ use Illuminate\Support\ServiceProvider;
 use Seblhaire\BootstrapPaginator\Services\BootstrapPaginatorService;
 use Seblhaire\BootstrapPaginator\Contracts\BootstrapPaginatorContract;
 
-class BootstrapPaginatorServiceProvider extends ServiceProvider {
+final class BootstrapPaginatorServiceProvider extends ServiceProvider {
 
     protected $defer = true;
 

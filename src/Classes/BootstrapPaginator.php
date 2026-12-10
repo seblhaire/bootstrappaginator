@@ -7,7 +7,7 @@ namespace Seblhaire\BootstrapPaginator\Classes;
  *
  * @author seb
  */
-class BootstrapPaginator {
+final class BootstrapPaginator {
 
     protected $currentitem;
     protected $currentroute;

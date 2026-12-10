@@ -9,7 +9,7 @@ use Seblhaire\BootstrapPaginator\Contracts\BootstrapPaginatorContract;
  *
  * @author seb
  */
-class BootstrapPaginatorService implements BootstrapPaginatorContract {
+final class BootstrapPaginatorService implements BootstrapPaginatorContract {
 
     public function init($currentitem, $currentroute, $options = []) {
         return new BootstrapPaginator($currentitem, $currentroute, $options);
