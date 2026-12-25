@@ -11,7 +11,11 @@ use Seblhaire\BootstrapPaginator\Contracts\BootstrapPaginatorContract;
  */
 final class BootstrapPaginatorService implements BootstrapPaginatorContract {
 
-    public function init($currentitem, $currentroute, $options = []) {
+    public function init(
+        string $currentitem, //item where to init paginator 
+        string $currentroute, // route to use
+        array $options = [] // paginator options
+    ): BootstrapPaginator {
         return new BootstrapPaginator($currentitem, $currentroute, $options);
     }
 }

@@ -6,14 +6,17 @@ namespace Seblhaire\BootstrapPaginator\Classes;
  * Description of BootstrapPaginatorService
  *
  * @author seb
+ * @property string $currentitem where to build paginator
+ * @property string $currentroute route to use
+ * @property array $options paginator options
  */
 final class BootstrapPaginator {
 
-    protected $currentitem;
-    protected $currentroute;
-    protected $options;
+    protected string $currentitem;
+    protected string $currentroute;
+    protected array $options;
 
-    public function __construct($currentitem, $currentroute, $options = []) {
+    public function __construct(string $currentitem, string $currentroute, array $options = []) {
         $this->currentitem = $currentitem;
         $this->currentroute = $currentroute;
         if ($this->checkOptions($options)) {
@@ -25,8 +28,8 @@ final class BootstrapPaginator {
             throw new \Exception('wrong option');
         }
     }
-
-    private function checkOptions($options) {
+    // options validator
+    private function checkOptions(array $options): boolean {
         if (is_array($options)) {
             $checkoptions = array(
                 'class' => 'is_string',
@@ -57,8 +60,9 @@ final class BootstrapPaginator {
         }
         return false;
     }
-
-    private function boucle($start, $max) {
+    
+    // builds builder element
+    private function boucle(int $start, int $max): string {
         $str = '';
         for ($i = $start; $i <= $max; $i++) {
             $str .= "<li";
@@ -75,12 +79,14 @@ final class BootstrapPaginator {
         return $str;
     }
 
-    private function dots() {
+    // prints dots
+    private function dots(): string{
         return "<li class=\"" . $this->options['itemclass'] . $this->options["disabledlink"] . "\"><a class=\"" .
                 $this->options['linkclass'] . "\" href=\"#\">...</a></li>";
     }
 
-    private function buildGet() {
+    // builds get query
+    private function buildGet(): string {
         $str = '';
         if (count($this->options['getparams']) > 0) {
             foreach ($this->options['getparams'] as $key => $val) {
@@ -94,8 +100,8 @@ final class BootstrapPaginator {
         }
         return $str;
     }
-
-    private function numeric() {
+    // builds numeric paginator
+    private function numeric(): string {
         $str = '';
         if ($this->options['nbpages'] > 1) {
             $str = "<nav aria-label=\"...\"><ul class=\"" . $this->options['class'] . "\">";
@@ -161,7 +167,8 @@ final class BootstrapPaginator {
         return $str;
     }
 
-    private function alpha() {
+    // builds alpha paginator
+    private function alpha(): string {
         $str = "<nav aria-label=\"...\"><ul class=\"" . $this->options['class'] . "\"><li ";
         if ($this->currentitem == $this->options['valueforall']) {
             $str .= "class=\"" . $this->options['itemclass'] . $this->options["activelink"] . "\"";
@@ -187,8 +194,8 @@ final class BootstrapPaginator {
         $str .= "</ul></nav>";
         return $str;
     }
-
-    public function render() {
+    // build paginator
+    public function render(): string {
         if ($this->options['type'] == 'numeric') {
             return $this->numeric();
         } else {
@@ -196,7 +203,8 @@ final class BootstrapPaginator {
         }
     }
 
-    public function __toString() {
+    // builds paginator
+    public function __toString(): string {
         return $this->render();
     }
 }
