@@ -29,7 +29,7 @@ final class BootstrapPaginator {
         }
     }
     // options validator
-    private function checkOptions(array $options): boolean {
+    private function checkOptions(array $options): bool {
         if (is_array($options)) {
             $checkoptions = array(
                 'class' => 'is_string',
